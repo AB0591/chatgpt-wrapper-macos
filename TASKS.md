@@ -44,3 +44,15 @@
 - [x] Add menu item integration
 - [x] Add configurable hotkey
 - [ ] Add launch-at-login only if it remains small and well-contained
+
+## Milestone 7: Native downloads
+- [x] Extend the `WKWebView` wrapper to support native downloads
+- [x] Add minimal download policy handling for downloadable responses and links
+- [x] Implement a `WKDownloadDelegate` for save lifecycle events
+- [x] Present a native `NSSavePanel` to choose the destination file path
+- [x] Allow user-selected file write access for saved downloads
+- [x] Preserve the current no-injection, no-auth-interception approach
+- [x] Confirm image downloads from ChatGPT can be saved successfully
+- [x] Confirm non-image file downloads use the same native save flow
+- [x] Confirm cancelled saves and failed downloads are handled safely
+- [x] Keep the implementation minimal, native-only, and easy to audit

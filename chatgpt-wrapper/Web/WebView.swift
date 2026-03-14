@@ -8,6 +8,7 @@
 import SwiftUI
 import WebKit
 import Combine
+import AppKit
 
 @MainActor
 final class WebViewStore: ObservableObject {
@@ -65,7 +66,7 @@ struct WebView: NSViewRepresentable {
         store.attachWebView(nsView)
     }
 
-    final class Coordinator: NSObject, WKNavigationDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKDownloadDelegate {
         private let store: WebViewStore
 
         init(store: WebViewStore) {
@@ -90,6 +91,62 @@ struct WebView: NSViewRepresentable {
             withError error: Error
         ) {
             store.updateState(from: webView)
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            navigationAction: WKNavigationAction,
+            didBecome download: WKDownload
+        ) {
+            configure(download)
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            navigationResponse: WKNavigationResponse,
+            didBecome download: WKDownload
+        ) {
+            configure(download)
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            decidePolicyFor navigationResponse: WKNavigationResponse,
+            decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void
+        ) {
+            if navigationResponse.canShowMIMEType {
+                decisionHandler(.allow)
+            } else {
+                decisionHandler(.download)
+            }
+        }
+
+        func download(
+            _ download: WKDownload,
+            decideDestinationUsing response: URLResponse,
+            suggestedFilename: String,
+            completionHandler: @escaping (URL?) -> Void
+        ) {
+            let savePanel = NSSavePanel()
+            savePanel.nameFieldStringValue = suggestedFilename
+            savePanel.canCreateDirectories = true
+            savePanel.isExtensionHidden = false
+
+            if let fileURL = response.url?.lastPathComponent, !fileURL.isEmpty {
+                savePanel.title = "Save \(fileURL)"
+            }
+
+            savePanel.begin { result in
+                completionHandler(result == .OK ? savePanel.url : nil)
+            }
+        }
+
+        func downloadDidFinish(_ download: WKDownload) {}
+
+        func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {}
+
+        private func configure(_ download: WKDownload) {
+            download.delegate = self
         }
     }
 }
