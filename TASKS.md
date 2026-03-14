@@ -11,13 +11,13 @@
 - [x] Confirm the app runs successfully
 
 ## Milestone 2: Embed ChatGPT
-- [ ] Add a WKWebView-based macOS wrapper in `Web/WebView.swift`
-- [ ] Load ChatGPT in the main content area
-- [ ] Replace the placeholder body content with the web view
-- [ ] Confirm normal navigation and rendering
-- [ ] Confirm login is possible through the web view
-- [ ] Keep implementation native-only with no third-party dependencies
-- [ ] Do not add script injection or auth interception
+- [x] Add a WKWebView-based macOS wrapper in `Web/WebView.swift`
+- [x] Load ChatGPT in the main content area
+- [x] Replace the placeholder body content with the web view
+- [x] Confirm normal navigation and rendering
+- [x] Confirm login is possible through the web view
+- [x] Keep implementation native-only with no third-party dependencies
+- [x] Do not add script injection or auth interception
 
 ## Milestone 3: Window management
 - [ ] Expand `WindowManager` abstraction
