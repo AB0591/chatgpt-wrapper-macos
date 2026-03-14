@@ -16,8 +16,16 @@ final class AppState {
         windowManager: WindowManager? = nil,
         hotkeyManager: HotkeyManager? = nil
     ) {
-        self.windowManager = windowManager ?? WindowManager()
-        self.hotkeyManager = hotkeyManager ?? HotkeyManager()
+        let windowManager = windowManager ?? WindowManager()
+        let hotkeyManager = hotkeyManager ?? HotkeyManager()
+
+        self.windowManager = windowManager
+        self.hotkeyManager = hotkeyManager
+
+        hotkeyManager.onHotKeyPressed = { [weak windowManager] in
+            windowManager?.toggleMainWindow()
+        }
+        hotkeyManager.start()
     }
 
 }

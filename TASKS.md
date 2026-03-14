@@ -26,11 +26,11 @@
 - [x] Make behavior easy to audit and understand
 
 ## Milestone 4: Global hotkey
-- [ ] Implement `HotkeyManager`
-- [ ] Register a default global shortcut
-- [ ] Wire the shortcut to window toggle/focus
-- [ ] Test behavior when app is backgrounded
-- [ ] Keep implementation minimal and native where possible
+- [x] Implement `HotkeyManager`
+- [x] Register a default global shortcut
+- [x] Wire the shortcut to window toggle/focus
+- [x] Test behavior when app is backgrounded
+- [x] Keep implementation minimal and native where possible
 
 ## Milestone 5: Polish
 - [ ] Add concise code comments where helpful
