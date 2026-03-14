@@ -1,0 +1,94 @@
+# macOS
+
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# macOS metadata
+
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Xcode
+
+build/
+DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# Xcode user settings
+
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+
+# Swift Package Manager
+
+.build/
+Packages/
+Package.resolved
+
+# CocoaPods (not expected here, but safe)
+
+Pods/
+
+# Carthage
+
+Carthage/Build/
+
+# Fastlane
+
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Temporary files
+
+*.swp
+*.tmp
+*.log
+
+# Archives
+
+*.xcarchive
+
+# Test artifacts
+
+*.xctest
+
+# Node / web tooling (if you ever add it)
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# VS Code
+
+.vscode/
+
+# JetBrains IDEs
+
+.idea/
+
+# Codex runtime files (if any are created later)
+
+.codex/cache/
+.codex/tmp/
+
+# Local environment files
+
+.env
+.env.local
+

@@ -1,0 +1,12 @@
+model = "gpt-5.4"
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[tools]
+web_search = false
+
+[profiles.default]
+model = "gpt-5.4"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
