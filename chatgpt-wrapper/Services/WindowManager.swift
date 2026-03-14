@@ -6,29 +6,66 @@
 //
 import AppKit
 
+@MainActor
 final class WindowManager {
-    func bringAppToFront() {
-        NSApp.activate(ignoringOtherApps: true)
+    private weak var mainWindow: NSWindow?
 
-        if let window = NSApp.windows.first {
-            window.makeKeyAndOrderFront(nil)
-        }
+    func registerMainWindow(_ window: NSWindow?) {
+        mainWindow = window
     }
 
-    func hideApp() {
+    func showMainWindow() {
+        guard let window = resolvedMainWindow() else {
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    func focusMainWindow() {
+        showMainWindow()
+    }
+
+    func bringAppToFront() {
+        focusMainWindow()
+    }
+
+    func hideMainWindow() {
+        guard let window = resolvedMainWindow() else {
+            NSApp.hide(nil)
+            return
+        }
+
+        window.orderOut(nil)
         NSApp.hide(nil)
     }
 
+    func hideApp() {
+        hideMainWindow()
+    }
+
     func toggleMainWindow() {
-        guard let window = NSApp.windows.first else {
-            bringAppToFront()
+        guard let window = resolvedMainWindow() else {
+            showMainWindow()
             return
         }
 
         if NSApp.isActive, window.isVisible, window.isKeyWindow {
-            hideApp()
+            hideMainWindow()
         } else {
-            bringAppToFront()
+            showMainWindow()
         }
+    }
+
+    private func resolvedMainWindow() -> NSWindow? {
+        if let mainWindow {
+            return mainWindow
+        }
+
+        let window = NSApp.windows.first(where: \.canBecomeKey)
+        mainWindow = window
+        return window
     }
 }

@@ -20,10 +20,10 @@
 - [x] Do not add script injection or auth interception
 
 ## Milestone 3: Window management
-- [ ] Expand `WindowManager` abstraction
-- [ ] Implement reliable show, focus, hide, and toggle behavior
-- [ ] Ensure app activation is reliable across focus changes
-- [ ] Make behavior easy to audit and understand
+- [x] Expand `WindowManager` abstraction
+- [x] Implement reliable show, focus, hide, and toggle behavior
+- [x] Ensure app activation is reliable across focus changes
+- [x] Make behavior easy to audit and understand
 
 ## Milestone 4: Global hotkey
 - [ ] Implement `HotkeyManager`

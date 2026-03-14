@@ -6,17 +6,18 @@
 //
 import SwiftUI
 
+@MainActor
 final class AppState {
 
     let windowManager: WindowManager
     let hotkeyManager: HotkeyManager
 
     init(
-        windowManager: WindowManager = WindowManager(),
-        hotkeyManager: HotkeyManager = HotkeyManager()
+        windowManager: WindowManager? = nil,
+        hotkeyManager: HotkeyManager? = nil
     ) {
-        self.windowManager = windowManager
-        self.hotkeyManager = hotkeyManager
+        self.windowManager = windowManager ?? WindowManager()
+        self.hotkeyManager = hotkeyManager ?? HotkeyManager()
     }
 
 }
