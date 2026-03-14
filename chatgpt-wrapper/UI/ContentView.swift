@@ -13,6 +13,7 @@ struct ContentView: View {
 
     var body: some View {
         WebView()
+            // Capture the host window so AppKit window actions stay deterministic.
             .background(WindowAccessor { window in
                 appState.windowManager.registerMainWindow(window)
             })

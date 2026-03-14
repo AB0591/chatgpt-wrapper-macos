@@ -28,10 +28,6 @@ final class WindowManager {
         showMainWindow()
     }
 
-    func bringAppToFront() {
-        focusMainWindow()
-    }
-
     func hideMainWindow() {
         guard let window = resolvedMainWindow() else {
             NSApp.hide(nil)
@@ -40,10 +36,6 @@ final class WindowManager {
 
         window.orderOut(nil)
         NSApp.hide(nil)
-    }
-
-    func hideApp() {
-        hideMainWindow()
     }
 
     func toggleMainWindow() {
@@ -64,6 +56,7 @@ final class WindowManager {
             return mainWindow
         }
 
+        // Fall back to the current key-capable window until SwiftUI resolves ours.
         let window = NSApp.windows.first(where: \.canBecomeKey)
         mainWindow = window
         return window

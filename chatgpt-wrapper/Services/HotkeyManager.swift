@@ -96,6 +96,7 @@ final class HotkeyManager {
     private static func installEventHandlerIfNeeded() {
         guard !eventHandlerInstalled else { return }
 
+        // One Carbon handler is enough because v1 only registers a single hotkey.
         var eventType = EventTypeSpec(
             eventClass: OSType(kEventClassKeyboard),
             eventKind: UInt32(kEventHotKeyPressed)

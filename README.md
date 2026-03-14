@@ -39,3 +39,44 @@ A small, auditable macOS desktop wrapper for ChatGPT built with native Apple fra
 - Keep the first version narrow and stable
 - Make each change easy to audit
 - Stop after each milestone for review
+
+## Project structure
+
+- `chatgpt-wrapper/App`: app lifecycle and shared state
+- `chatgpt-wrapper/UI`: SwiftUI views and AppKit bridge helpers
+- `chatgpt-wrapper/Services`: window and hotkey management
+- `chatgpt-wrapper/Web`: `WKWebView` wrapper
+
+## Build and run
+
+1. Open `chatgpt-wrapper/chatgpt-wrapper.xcodeproj` in Xcode.
+2. Select the `chatgpt-wrapper` scheme and a macOS destination such as `My Mac`.
+3. Build and run the app.
+4. Sign in to ChatGPT through the embedded web view.
+
+From the command line, use full Xcode instead of Command Line Tools:
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
+  -project chatgpt-wrapper/chatgpt-wrapper.xcodeproj \
+  -scheme chatgpt-wrapper \
+  -configuration Debug \
+  -destination 'platform=macOS' \
+  -derivedDataPath /tmp/chatgpt-wrapper-derived \
+  build
+```
+
+## Current behavior
+
+- ChatGPT loads in a native `WKWebView`
+- Default global hotkey: `Control-Option-Space`
+- Menu command: `Focus ChatGPT Wrapper`
+- Normal web-based ChatGPT login flow inside the app
+
+## Limitations and caveats
+
+- v1 depends on the ChatGPT website and its normal web authentication flow
+- No custom navigation controls, preferences UI, or configurable hotkey yet
+- No JavaScript injection, cookie interception, or credential handling
+- No telemetry, analytics, or auto-update framework
+- Window behavior is implemented for a single main window

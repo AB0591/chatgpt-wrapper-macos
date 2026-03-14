@@ -33,10 +33,10 @@
 - [x] Keep implementation minimal and native where possible
 
 ## Milestone 5: Polish
-- [ ] Add concise code comments where helpful
-- [ ] Clean up naming and file structure
-- [ ] Update `README.md` with build and run instructions
-- [ ] Document limitations and known caveats
+- [x] Add concise code comments where helpful
+- [x] Clean up naming and file structure
+- [x] Update `README.md` with build and run instructions
+- [x] Document limitations and known caveats
 
 ## Milestone 6: Optional improvements
 - [ ] Persist window size and position

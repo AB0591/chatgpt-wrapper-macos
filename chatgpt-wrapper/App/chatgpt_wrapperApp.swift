@@ -18,8 +18,8 @@ struct ChatGPTWrapperApp: App {
         }
         .commands {
             CommandGroup(after: .appInfo) {
-                Button("Show ChatGPT Wrapper") {
-                    appState.windowManager.bringAppToFront()
+                Button("Focus ChatGPT Wrapper") {
+                    appState.windowManager.focusMainWindow()
                 }
                 .keyboardShortcut("0", modifiers: [.command, .shift])
             }
