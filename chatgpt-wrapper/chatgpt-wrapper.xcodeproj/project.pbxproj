@@ -13,6 +13,7 @@
 		5FD3A2B72F64F312003D87E1 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD3A2B62F64F30E003D87E1 /* PlaceholderView.swift */; };
 		5FD3A2B82F64F498003D87E1 /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD3A2B42F64F291003D87E1 /* WindowManager.swift */; };
 		5FD3A2B92F64F49F003D87E1 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD3A2B52F64F29B003D87E1 /* HotkeyManager.swift */; };
+		5FD3A2BA2F64F7B9003D87E1 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD3A2BB2F64F7B9003D87E1 /* WebView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 		5FD3A2B42F64F291003D87E1 /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
 		5FD3A2B52F64F29B003D87E1 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
 		5FD3A2B62F64F30E003D87E1 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
+		5FD3A2BB2F64F7B9003D87E1 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -94,6 +96,7 @@
 		5FD3A2B12F64F1B1003D87E1 /* Web */ = {
 			isa = PBXGroup;
 			children = (
+				5FD3A2BB2F64F7B9003D87E1 /* WebView.swift */,
 			);
 			path = Web;
 			sourceTree = "<group>";
@@ -177,6 +180,7 @@
 				5FD3A2A62F64F0AA003D87E1 /* ContentView.swift in Sources */,
 				5FD3A2B72F64F312003D87E1 /* PlaceholderView.swift in Sources */,
 				5FD3A2A42F64F0AA003D87E1 /* chatgpt_wrapperApp.swift in Sources */,
+				5FD3A2BA2F64F7B9003D87E1 /* WebView.swift in Sources */,
 				5FD3A2B82F64F498003D87E1 /* WindowManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -311,6 +315,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -341,6 +346,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
