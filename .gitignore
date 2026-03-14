@@ -85,6 +85,7 @@ yarn-error.log*
 # Codex runtime files (if any are created later)
 
 .codex/cache/
+.codex/config.toml
 .codex/tmp/
 
 # Local environment files
