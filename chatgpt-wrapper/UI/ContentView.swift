@@ -12,11 +12,38 @@ struct ContentView: View {
     let appState: AppState
 
     var body: some View {
-        WebView()
-            // Capture the host window so AppKit window actions stay deterministic.
-            .background(WindowAccessor { window in
-                appState.windowManager.registerMainWindow(window)
-            })
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Button(action: appState.webViewStore.goBack) {
+                    Label("Back", systemImage: "chevron.left")
+                }
+                .disabled(!appState.webViewStore.canGoBack)
+
+                Button(action: appState.webViewStore.goForward) {
+                    Label("Forward", systemImage: "chevron.right")
+                }
+                .disabled(!appState.webViewStore.canGoForward)
+
+                Button(action: appState.webViewStore.reload) {
+                    Label("Reload", systemImage: appState.webViewStore.isLoading ? "hourglass" : "arrow.clockwise")
+                }
+
+                Spacer()
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+
+            Divider()
+
+            WebView(store: appState.webViewStore)
+                // Capture the host window so AppKit window actions stay deterministic.
+                .background(WindowAccessor { window in
+                    if let window {
+                        window.setFrameAutosaveName("ChatGPTWrapperMainWindow")
+                    }
+                    appState.windowManager.registerMainWindow(window)
+                })
+        }
     }
 }
 

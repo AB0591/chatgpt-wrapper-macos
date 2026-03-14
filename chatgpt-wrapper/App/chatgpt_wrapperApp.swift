@@ -17,20 +17,69 @@ struct ChatGPTWrapperApp: App {
                 .frame(minWidth: 900, minHeight: 650)
         }
         .commands {
-            CommandGroup(after: .appInfo) {
+            CommandMenu("ChatGPT Wrapper") {
                 Button("Focus ChatGPT Wrapper") {
                     appState.windowManager.focusMainWindow()
                 }
                 .keyboardShortcut("0", modifiers: [.command, .shift])
+
+                Button("Toggle ChatGPT Wrapper") {
+                    appState.windowManager.toggleMainWindow()
+                }
+
+                Divider()
+
+                Button("Back") {
+                    appState.webViewStore.goBack()
+                }
+                .disabled(!appState.webViewStore.canGoBack)
+
+                Button("Forward") {
+                    appState.webViewStore.goForward()
+                }
+                .disabled(!appState.webViewStore.canGoForward)
+
+                Button("Reload") {
+                    appState.webViewStore.reload()
+                }
+                .keyboardShortcut("r", modifiers: [.command])
             }
         }
 
         Settings {
-            PlaceholderView(
-                title: "Settings",
-                message: "Settings will be added in a later milestone."
-            )
+            SettingsView(appState: appState)
             .frame(width: 420, height: 220)
+        }
+    }
+}
+
+private struct SettingsView: View {
+    let appState: AppState
+
+    @State private var selectedHotkey: HotkeyShortcut
+
+    init(appState: AppState) {
+        self.appState = appState
+        _selectedHotkey = State(initialValue: appState.hotkeyShortcut)
+    }
+
+    var body: some View {
+        Form {
+            Picker("Global Hotkey", selection: $selectedHotkey) {
+                ForEach(HotkeyShortcut.allCases) { shortcut in
+                    Text(shortcut.title).tag(shortcut)
+                }
+            }
+
+            Text("Changes take effect immediately.")
+                .foregroundStyle(.secondary)
+
+            Text("Launch at login is still intentionally omitted to keep v1 small.")
+                .foregroundStyle(.secondary)
+        }
+        .padding(20)
+        .onChange(of: selectedHotkey) { _, newValue in
+            appState.updateHotkeyShortcut(newValue)
         }
     }
 }

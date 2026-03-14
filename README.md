@@ -69,14 +69,17 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
 ## Current behavior
 
 - ChatGPT loads in a native `WKWebView`
+- Window size and position are restored automatically
 - Default global hotkey: `Control-Option-Space`
-- Menu command: `Focus ChatGPT Wrapper`
+- Hotkey can be changed in the Settings window
+- Basic back, forward, and reload controls are available
+- Menu commands include focus, toggle, back, forward, and reload
 - Normal web-based ChatGPT login flow inside the app
 
 ## Limitations and caveats
 
 - v1 depends on the ChatGPT website and its normal web authentication flow
-- No custom navigation controls, preferences UI, or configurable hotkey yet
+- Launch at login is intentionally not included yet
 - No JavaScript injection, cookie interception, or credential handling
 - No telemetry, analytics, or auto-update framework
 - Window behavior is implemented for a single main window

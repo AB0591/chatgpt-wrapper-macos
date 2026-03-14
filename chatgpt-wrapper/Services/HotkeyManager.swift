@@ -14,10 +14,41 @@ private let hotKeyEventHandler: EventHandlerUPP = { _, event, _ in
     return noErr
 }
 
+enum HotkeyShortcut: String, CaseIterable, Identifiable {
+    case controlOptionSpace
+    case controlOptionReturn
+    case controlOptionSlash
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .controlOptionSpace:
+            return "Control-Option-Space"
+        case .controlOptionReturn:
+            return "Control-Option-Return"
+        case .controlOptionSlash:
+            return "Control-Option-Slash"
+        }
+    }
+
+    var keyCode: UInt32 {
+        switch self {
+        case .controlOptionSpace:
+            return UInt32(kVK_Space)
+        case .controlOptionReturn:
+            return UInt32(kVK_Return)
+        case .controlOptionSlash:
+            return UInt32(kVK_ANSI_Slash)
+        }
+    }
+
+    var modifiers: UInt32 {
+        UInt32(controlKey | optionKey)
+    }
+}
+
 final class HotkeyManager {
-    // Default v1 shortcut: Control-Option-Space.
-    private static let hotKeyCode = UInt32(kVK_Space)
-    private static let hotKeyModifiers = UInt32(controlKey | optionKey)
     private static let hotKeyID: EventHotKeyID = {
         var hotKeyID = EventHotKeyID()
         hotKeyID.signature = 0x43575052
@@ -31,6 +62,22 @@ final class HotkeyManager {
     var onHotKeyPressed: (@MainActor () -> Void)?
 
     private var hotKeyRef: EventHotKeyRef?
+    private var shortcut: HotkeyShortcut = .controlOptionSpace
+
+    func updateShortcut(_ shortcut: HotkeyShortcut) {
+        guard self.shortcut != shortcut else { return }
+
+        let wasStarted = hotKeyRef != nil
+        if wasStarted {
+            stop()
+        }
+
+        self.shortcut = shortcut
+
+        if wasStarted {
+            start()
+        }
+    }
 
     func start() {
         guard hotKeyRef == nil else { return }
@@ -40,8 +87,8 @@ final class HotkeyManager {
 
         var hotKeyRef: EventHotKeyRef?
         let status = RegisterEventHotKey(
-            Self.hotKeyCode,
-            Self.hotKeyModifiers,
+            shortcut.keyCode,
+            shortcut.modifiers,
             Self.hotKeyID,
             GetApplicationEventTarget(),
             0,

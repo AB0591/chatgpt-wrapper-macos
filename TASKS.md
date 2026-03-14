@@ -39,8 +39,8 @@
 - [x] Document limitations and known caveats
 
 ## Milestone 6: Optional improvements
-- [ ] Persist window size and position
-- [ ] Add simple navigation controls
-- [ ] Add menu item integration
-- [ ] Add configurable hotkey
+- [x] Persist window size and position
+- [x] Add simple navigation controls
+- [x] Add menu item integration
+- [x] Add configurable hotkey
 - [ ] Add launch-at-login only if it remains small and well-contained
