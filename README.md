@@ -75,6 +75,8 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
 - Basic back, forward, and reload controls are available
 - Menu commands include focus, toggle, back, forward, and reload
 - Normal web-based ChatGPT login flow inside the app
+- The top navigation area includes a `New Chat with Context` action
+- The continuation action prepares a draft prompt in a fresh chat, but does not auto-send it
 
 ## Limitations and caveats
 
@@ -83,3 +85,4 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
 - No JavaScript injection, cookie interception, or credential handling
 - No telemetry, analytics, or auto-update framework
 - Window behavior is implemented for a single main window
+- Continuation prompt insertion uses small DOM heuristics and may need adjustment if ChatGPT changes its page structure

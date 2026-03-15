@@ -28,7 +28,16 @@ struct ContentView: View {
                     Label("Reload", systemImage: appState.webViewStore.isLoading ? "hourglass" : "arrow.clockwise")
                 }
 
-                Spacer()
+                Spacer(minLength: 8)
+
+                Button("New Chat with Context", action: appState.webViewStore.continueInNewChat)
+                    .disabled(appState.webViewStore.isPreparingContinuation)
+                    .help("For best results, first ask ChatGPT for a concise handoff summary in the current chat.")
+
+                if appState.webViewStore.isPreparingContinuation {
+                    ProgressView()
+                        .controlSize(.small)
+                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
@@ -43,6 +52,23 @@ struct ContentView: View {
                     }
                     appState.windowManager.registerMainWindow(window)
                 })
+        }
+        .alert(
+            "Could Not Prepare Continuation",
+            isPresented: Binding(
+                get: { appState.webViewStore.continuationErrorMessage != nil },
+                set: { shouldShow in
+                    if !shouldShow {
+                        appState.webViewStore.clearContinuationError()
+                    }
+                }
+            )
+        ) {
+            Button("OK", role: .cancel) {
+                appState.webViewStore.clearContinuationError()
+            }
+        } message: {
+            Text(appState.webViewStore.continuationErrorMessage ?? "")
         }
     }
 }
