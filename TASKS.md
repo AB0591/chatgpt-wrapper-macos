@@ -56,3 +56,12 @@
 - [x] Confirm non-image file downloads use the same native save flow
 - [x] Confirm cancelled saves and failed downloads are handled safely
 - [x] Keep the implementation minimal, native-only, and easy to audit
+
+## Milestone 8: Long-chat continuation aid
+- [x] Add a permanent `New Chat with Context` action in the top controls
+- [x] Extract a limited recent context snapshot from the current conversation
+- [x] Open a fresh ChatGPT thread and populate the composer with a continuation prompt
+- [x] Keep the user in control by not auto-sending the draft
+- [x] Fail safely when DOM detection or prompt population is unavailable
+- [x] Update docs for the new behavior
+- [x] Keep the implementation minimal, native-only, and easy to audit
