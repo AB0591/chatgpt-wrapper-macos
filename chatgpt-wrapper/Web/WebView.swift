@@ -11,6 +11,60 @@ import Combine
 import AppKit
 
 @MainActor
+private final class SecondaryWebWindowController: NSObject, NSWindowDelegate {
+    private var window: NSWindow?
+    var onClose: (() -> Void)?
+
+    func openWindow(with configuration: WKWebViewConfiguration) -> WKWebView {
+        let webView = WKWebView(frame: .zero, configuration: configuration)
+        let contentView = NSView(frame: NSRect(x: 0, y: 0, width: 1100, height: 760))
+
+        webView.autoresizingMask = [.width, .height]
+        webView.frame = contentView.bounds
+        contentView.addSubview(webView)
+
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 1100, height: 760),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "ChatGPT Wrapper"
+        window.center()
+        window.contentView = contentView
+        window.delegate = self
+        window.isReleasedWhenClosed = false
+        window.makeKeyAndOrderFront(nil)
+
+        NSApp.activate(ignoringOtherApps: true)
+
+        self.window = window
+        return webView
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        window = nil
+        onClose?()
+    }
+}
+
+@MainActor
+private final class SecondaryWebWindowStore {
+    private var controllers: [ObjectIdentifier: SecondaryWebWindowController] = [:]
+
+    func openWindow(with configuration: WKWebViewConfiguration) -> WKWebView {
+        let controller = SecondaryWebWindowController()
+        let identifier = ObjectIdentifier(controller)
+        controller.onClose = { [weak self] in
+            self?.controllers.removeValue(forKey: identifier)
+        }
+        controllers[identifier] = controller
+
+        return controller.openWindow(with: configuration)
+    }
+}
+
+@MainActor
 final class WebViewStore: ObservableObject {
     @Published private(set) var canGoBack = false
     @Published private(set) var canGoForward = false
@@ -137,6 +191,7 @@ struct WebView: NSViewRepresentable {
     let store: WebViewStore
 
     private static let chatGPTURL = URL(string: "https://chatgpt.com")!
+    private static let secondaryWindowStore = SecondaryWebWindowStore()
 
     func makeCoordinator() -> Coordinator {
         Coordinator(store: store)
@@ -147,6 +202,7 @@ struct WebView: NSViewRepresentable {
         let request = URLRequest(url: Self.chatGPTURL)
 
         webView.navigationDelegate = context.coordinator
+        webView.uiDelegate = context.coordinator
         webView.load(request)
         store.attachWebView(webView)
 
@@ -157,7 +213,7 @@ struct WebView: NSViewRepresentable {
         store.attachWebView(nsView)
     }
 
-    final class Coordinator: NSObject, WKNavigationDelegate, WKDownloadDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
         private let store: WebViewStore
 
         init(store: WebViewStore) {
@@ -182,6 +238,19 @@ struct WebView: NSViewRepresentable {
             withError error: Error
         ) {
             store.handleNavigationFailed(webView)
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            createWebViewWith configuration: WKWebViewConfiguration,
+            for navigationAction: WKNavigationAction,
+            windowFeatures: WKWindowFeatures
+        ) -> WKWebView? {
+            guard navigationAction.targetFrame == nil else {
+                return nil
+            }
+
+            return WebView.secondaryWindowStore.openWindow(with: configuration)
         }
 
         func webView(

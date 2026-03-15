@@ -20,8 +20,14 @@ final class WindowManager {
             return
         }
 
+        if window.isMiniaturized {
+            window.deminiaturize(nil)
+        }
+
+        NSApp.unhide(nil)
         NSApp.activate(ignoringOtherApps: true)
-        window.makeKeyAndOrderFront(nil)
+        window.orderFrontRegardless()
+        window.makeKey()
     }
 
     func focusMainWindow() {
