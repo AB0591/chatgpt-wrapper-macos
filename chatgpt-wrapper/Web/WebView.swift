@@ -255,6 +255,27 @@ struct WebView: NSViewRepresentable {
 
         func webView(
             _ webView: WKWebView,
+            runOpenPanelWith parameters: WKOpenPanelParameters,
+            initiatedByFrame frame: WKFrameInfo,
+            completionHandler: @escaping ([URL]?) -> Void
+        ) {
+            let openPanel = NSOpenPanel()
+            openPanel.allowsMultipleSelection = parameters.allowsMultipleSelection
+            openPanel.canChooseDirectories = false
+            openPanel.canChooseFiles = true
+            openPanel.resolvesAliases = true
+
+            if let window = webView.window ?? NSApp.keyWindow {
+                openPanel.beginSheetModal(for: window) { result in
+                    completionHandler(result == .OK ? openPanel.urls : nil)
+                }
+            } else {
+                completionHandler(openPanel.runModal() == .OK ? openPanel.urls : nil)
+            }
+        }
+
+        func webView(
+            _ webView: WKWebView,
             navigationAction: WKNavigationAction,
             didBecome download: WKDownload
         ) {
