@@ -58,6 +58,7 @@
 - [x] Keep the implementation minimal, native-only, and easy to audit
 
 ## Milestone 8: Long-chat continuation aid
+- [x] Add a direct `New Chat` action next to the continuation action
 - [x] Add a permanent `New Chat with Context` action in the top controls
 - [x] Extract a limited recent context snapshot from the current conversation
 - [x] Open a fresh ChatGPT thread and populate the composer with a continuation prompt

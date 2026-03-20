@@ -30,6 +30,8 @@ struct ContentView: View {
 
                 Spacer(minLength: 8)
 
+                Button("New Chat", action: appState.webViewStore.newChat)
+
                 Button("New Chat with Context", action: appState.webViewStore.continueInNewChat)
                     .disabled(appState.webViewStore.isPreparingContinuation)
                     .help("For best results, first ask ChatGPT for a concise handoff summary in the current chat.")

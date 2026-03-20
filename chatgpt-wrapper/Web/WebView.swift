@@ -93,6 +93,12 @@ final class WebViewStore: ObservableObject {
         webView?.reload()
     }
 
+    func newChat() {
+        guard let webView else { return }
+
+        webView.load(URLRequest(url: ConversationManager.freshChatURL))
+    }
+
     func continueInNewChat() {
         guard let webView, !isPreparingContinuation else { return }
 
